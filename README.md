@@ -1,6 +1,17 @@
 # kokkos-core-documentation-website
 Welcome to the Kokkos Documentation repository.  This is the source for https://kokkos.github.io/kokkos-core-wiki/.
 
+## License
+
+The content of this documentation is available under the
+[Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0).
+Code samples (code blocks and examples) are the exception: they are available under the
+[Apache License v2.0 with LLVM Exceptions](https://github.com/kokkos/kokkos/blob/develop/LICENSE),
+the same license as Kokkos Core.
+By contributing to this repository, you agree that your contributions are made under these licenses.
+Kokkos Core itself is distributed under that same license.
+See [`docs/source/license.rst`](docs/source/license.rst) for details.
+
 ## Requirements to build html page locally
 
 The documentation requires a minimum of Python 3.12 to build. Usually this can be installed with a system package manager, but if your system does not support Python 3.12 or above you can install it easily with [pyenv](https://github.com/pyenv/pyenv).

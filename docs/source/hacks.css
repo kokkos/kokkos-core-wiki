@@ -146,3 +146,8 @@
     font-style: italic;
     color: olive;
 }
+
+.bottom-of-page .icons a.license-badge svg {
+  width: 88px;
+  height: auto;
+}
