@@ -91,7 +91,7 @@ Nested typedefs
 .. cpp:type:: execution_space
 .. cpp:type:: iteration_pattern
 
-    Alias to ``Kokkos::Rank<...>`` used by the policy itself.
+    Alias to the ``Kokkos::Rank<...>`` used by the policy itself.
 
 .. cpp:type:: work_tag
 .. cpp:type:: index_type
