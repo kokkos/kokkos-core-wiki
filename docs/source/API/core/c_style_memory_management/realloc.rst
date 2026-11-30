@@ -34,7 +34,7 @@ Description
     deallocated with :cpp:func:`kokkos_free`, the original pointer ``ptr`` is
     invalidated and any access to it is undefined behavior (even if
     reallocation was in-place). On failure, returns a null pointer. The
-    original pointer ptr remains valid and may need to be deallocated with
+    original pointer ``ptr`` remains valid and may need to be deallocated with
     :cpp:func:`kokkos_free`.
 
   :throws: On failure, throws :cpp:class:`Experimental::BadAlloc` (since Kokkos 5.2; derived from ``std::runtime_error``) or a ``std::runtime_error`` in earlier versions.
