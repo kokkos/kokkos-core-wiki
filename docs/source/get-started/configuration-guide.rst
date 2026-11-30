@@ -483,7 +483,7 @@ If cross-compiling, or if you want to be specific, the CPU architecture can be p
 
     * - ``Kokkos_ARCH_ARMV84_SVE``
       - ARMv8.4-A+sve/A64
-      -
+      - Rhea 1 @ JSC JUPITER
       - (since Kokkos 4.7)
 
     * - ``Kokkos_ARCH_ARMV84``
