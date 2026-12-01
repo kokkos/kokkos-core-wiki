@@ -488,7 +488,7 @@ If cross-compiling, or if you want to be specific, the CPU architecture can be p
 
     * - ``Kokkos_ARCH_ARMV84``
       - ARMv8.4-A/A64
-      -
+      - Apple M1 CPU
       - (since Kokkos 4.7)
 
     * - ``Kokkos_ARCH_A64FX``
