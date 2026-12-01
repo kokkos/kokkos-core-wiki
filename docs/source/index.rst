@@ -3,8 +3,8 @@
 
 .. include:: mydefs.rst
 
-Kokkos: The Programming Model
-=============================
+Kokkos Core: The Programming Model
+==================================
 
 .. admonition:: :medium:`C++ Performance Portability Programming Model`
     :class: important
