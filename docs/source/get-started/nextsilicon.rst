@@ -25,8 +25,9 @@ The NextSilicon backend requires the following configuration options:
   option. Usually, this includes your Kokkos install and all of your application
   objects.
 
-* ``-DCMAKE_TOOLCHAIN_FILE=...``: Configures CMake to use the NextSilicon
-  toolchain correctly.
+* ``-DCMAKE_TOOLCHAIN_FILE=$NEXT_HOME/share/cmake/Modules/next-toolchain.cmake``:
+  This toolchain file is provided as part of the NextSilicon installation.
+  Configures CMake to use the NextSilicon toolchain correctly.
 
 If you see warnings related to ``long double`` and you are not actually using
 ``long double`` during execution, you can additionally supply:
