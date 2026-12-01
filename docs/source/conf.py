@@ -13,6 +13,7 @@
 import os
 import sys
 import datetime
+import re
 sys.path.append(os.path.abspath("./_ext"))
 sys.path.insert(0, os.path.abspath('.'))
 
@@ -22,7 +23,7 @@ sys.path.insert(0, os.path.abspath('.'))
 master_doc = "index"
 
 project = 'Kokkos'
-copyright = f'{datetime.datetime.now().year}, Contributors to the Kokkos project'
+copyright = f'{datetime.datetime.now().year}, Contributors to the Kokkos project. Documentation under CC BY 4.0; code samples under Apache 2.0 with LLVM Exceptions'
 author = 'lots of people'
 
 # The full version, including alpha/beta/rc tags
@@ -63,7 +64,25 @@ pygments_dark_style = "monokai"
 html_theme = 'furo'
 html_favicon = 'kokkos-favicon.png'
 
+# CC BY 4.0 badge shown in the footer, inlined because footer_icons takes raw
+# HTML and a relative image path would break on pages in subdirectories.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '_static', 'cc-by.svg'),
+          encoding='utf-8') as f:
+    _cc_by_svg = f.read()
+_cc_by_svg = re.sub(r'<\?xml.*?\?>|<!--.*?-->|<metadata.*?</metadata>|<sodipodi:namedview.*?/>', '', _cc_by_svg,
+                    flags=re.DOTALL)
+_cc_by_svg = re.sub(r'\s(width|height)="[^"]*"', '', _cc_by_svg, count=2)
+_cc_by_svg = _cc_by_svg.replace('<svg', '<svg viewBox="0 0 120 42"', 1)
+
 html_theme_options = {
+    "footer_icons": [
+        {
+            "name": "Creative Commons Attribution 4.0 International License",
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "html": _cc_by_svg,
+            "class": "license-badge",
+        },
+    ],
 #   "announcement": "Upcoming Event: KUG returns to Chicago March 19-20, 2026. <a href='https://kokkos.org/blog/kug-2026-program-announced/'>Register now!</a>",
 }
 
