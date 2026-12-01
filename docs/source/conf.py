@@ -63,6 +63,8 @@ pygments_dark_style = "monokai"
 #
 html_theme = 'furo'
 html_favicon = 'kokkos-favicon.png'
+html_title = 'Kokkos Core Documentation'
+html_logo = 'kokkos.svg'
 
 # CC BY 4.0 badge shown in the footer, inlined because footer_icons takes raw
 # HTML and a relative image path would break on pages in subdirectories.

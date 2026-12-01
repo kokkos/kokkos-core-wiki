@@ -6,6 +6,7 @@ extend-ignore-re = [
   "nd_array",
   "ND_ARRAY",
   "\\.intoto\\.jsonl",
+  "kokkos_vektor",
 ]
 
 [default.extend-identifiers]
