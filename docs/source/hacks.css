@@ -152,3 +152,8 @@
   width: auto;
   margin: 0;
 }
+
+.bottom-of-page .icons a.license-badge svg {
+  width: 88px;
+  height: auto;
+}
