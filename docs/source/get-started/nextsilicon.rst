@@ -6,7 +6,7 @@ NextSilicon backend enabled and use the NextSilicon CMake toolchain file:
 
 .. code-block:: sh
 
-    cmake -S ... -B ... \
+    cmake -B builddir \
       -DKokkos_ENABLE_NEXTSILICON=ON \
       -DCMAKE_TOOLCHAIN_FILE=$NEXT_HOME/share/cmake/Modules/next-toolchain.cmake
 
