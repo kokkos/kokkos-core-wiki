@@ -48,8 +48,7 @@ usage, and a complete list of supported CPU and GPU architectures.
 
 :doc:`NextSilicon Backend Notes <get-started/nextsilicon>`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-This page lists setup details and known limitations for the experimental
-NextSilicon backend.
+This page lists setup details for the experimental NextSilicon backend.
 
 :doc:`Package Managers <get-started/package-managers>`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
