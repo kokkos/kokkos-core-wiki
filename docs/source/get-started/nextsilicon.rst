@@ -2,8 +2,9 @@ NextSilicon Backend Notes
 #########################
 
 .. warning::
-   The NextSilicon backend does not support ``long double``. Applications that
-   use ``long double`` may fail to compile or run correctly.
+   The NextSilicon backend does not support ``long double`` in device code.
+   ``long double`` remains supported in host code, but applications that
+   use it in code compiled for offload may fail to compile or run correctly.
 
 To get started with the NextSilicon backend, configure Kokkos with the
 NextSilicon backend enabled and use the NextSilicon CMake toolchain file:
@@ -35,4 +36,4 @@ If you see warnings related to ``long double`` and you are not actually using
 * ``-DCMAKE_CXX_FLAGS="-Wno-ns-unsupported-type"``
 
 This option suppresses those warnings, but if your application uses
-``long double``, you may still run into errors.
+``long double`` in device code, you may still run into errors.
