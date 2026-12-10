@@ -183,3 +183,12 @@ Description
    .. versionadded:: 5.2
 
    - ``src``: a ``Kokkos::View``.
+
+Synchronization
+~~~~~~~~~~~~~~~
+
+* ``create_mirror`` and ``create_mirror_view`` do not fence.
+
+* ``create_mirror_view_and_copy``, when the mirror is in the same memory space as ``src`` and no execution space argument is provided, issues a global ``Kokkos::fence`` before returning ``src``.
+
+* Otherwise, ``create_mirror_view_and_copy`` follows |deepCopy|_ semantics: issues a global fence when no execution space argument is provided, and only synchronous with respect to that execution space instance when one is provided.
