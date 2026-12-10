@@ -104,6 +104,11 @@ Device backends
     * - ``Kokkos_ENABLE_OPENACC``
       - :red:`[Experimental]` To build the OpenACC backend for offloading to accelerator devices
 
+    * - ``Kokkos_ENABLE_NEXTSILICON``
+      - :red:`[Experimental]` To build the NextSilicon backend (since Kokkos 5.3).
+        See :doc:`NextSilicon backend notes <nextsilicon>` for setup details and known
+        limitations.
+
 
 .. _keywords_enable_options:
 

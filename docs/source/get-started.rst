@@ -10,6 +10,7 @@ Get Started
    get-started/integrating-kokkos-into-your-cmake-project
    get-started/building-from-source
    get-started/configuration-guide
+   get-started/nextsilicon
    get-started/package-managers
    get-started/advanced-configuration-and-build
 
@@ -44,6 +45,10 @@ This page provides a comprehensive reference for all Kokkos configuration
 options, including backend selection for targeting specific hardware setups,
 general and backend-specific CMake options, control over third-party library
 usage, and a complete list of supported CPU and GPU architectures.
+
+:doc:`NextSilicon Backend Notes <get-started/nextsilicon>`
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+This page lists setup details for the experimental NextSilicon backend.
 
 :doc:`Package Managers <get-started/package-managers>`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
