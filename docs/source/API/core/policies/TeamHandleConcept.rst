@@ -30,6 +30,10 @@ Description
 
       The scratch memory space associated to this team's execution space
 
+   .. cpp:type:: thread_handle
+
+      Handle for the calling team thread. Pass it to `RangePolicy <RangePolicy.html>`_ to run a vector-level loop (`ThreadVectorRange <ThreadVectorRange.html>`_ semantics). Construct it from the team member, or receive it as the first argument of a `TeamThreadRange <TeamThreadRange.html>`_ closure. See `ThreadHandle <ThreadHandle.html>`_.
+
    .. rubric:: Constructors
 
    .. cpp:function:: TeamHandleConcept() = default

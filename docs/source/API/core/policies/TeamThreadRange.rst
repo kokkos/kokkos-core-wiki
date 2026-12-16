@@ -12,10 +12,16 @@ Usage
 .. code-block:: cpp
 
     parallel_for(TeamThreadRange(team,range), [=] (int i) {...});
+    parallel_for(TeamThreadRange(team,range),
+        [=] (const thread_handle& th, int i) {...});
     parallel_reduce(TeamThreadRange(team,begin,end), 
         [=] (int i, double& lsum) {...},sum);
+    parallel_reduce(TeamThreadRange(team,begin,end),
+        [=] (const thread_handle& th, int i, double& lsum) {...},sum);
     parallel_scan(TeamThreadRange(team,begin,end),
-        [=] (lint i, double& lsum, bool final) {...},sum);
+        [=] (int i, double& lsum, bool final) {...},sum);
+    parallel_scan(TeamThreadRange(team,begin,end),
+        [=] (const thread_handle& th, int i, double& lsum, bool final) {...},sum);
 
 TeamThreadRange is a `nested execution policy <./NestedPolicies.html>`_ used inside hierarchical parallelism. In contrast to global policies, the public interface for nested policies is implemented as functions, in order to enable implicit templating on the execution space type via the team handle.
 
@@ -76,6 +82,32 @@ Description
         - ``std::is_integral<iType2>::value`` is true.
         - Every member thread of ``team`` must call the operation in the same branch, i.e. it is not legal to have some threads call this function in one branch, and the other threads of ``team`` call it in another branch.
         - ``end >= begin`` is true;
+
+Thread handle closures
+----------------------
+
+The closure may take a `ThreadHandle <ThreadHandle.html>`_ before the index. Kokkos then passes a handle for the calling team thread. Use that handle to build a ``RangePolicy`` with `ThreadVectorRange <ThreadVectorRange.html>`_ semantics.
+
+.. list-table::
+   :widths: 28 72
+   :header-rows: 1
+   :align: left
+
+   * - Pattern
+     - Closure
+
+   * - ``parallel_for``
+     - ``(i)`` or ``(const thread_handle&, i)``
+
+   * - ``parallel_reduce``
+     - ``(i, value)`` or ``(const thread_handle&, i, value)``
+
+   * - ``parallel_scan``
+     - ``(i, value, final)`` or ``(const thread_handle&, i, value, final)``
+
+Pass the index by value or by const reference. ``parallel_for(TeamThreadRange, ...)`` rejects a non-const reference index.
+
+``parallel_scan`` with a thread handle is unavailable on the OpenACC backend, and deadlocks for the SYCL backend on NVIDIA GPUs (`#9817 <https://github.com/kokkos/kokkos/pull/9817>`_).
 
 Examples
 --------

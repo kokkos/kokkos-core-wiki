@@ -16,6 +16,7 @@ Usage
        [=] (int i, double& lsum) {...},sum);
 
 TeamVectorRange is a `nested execution policy <NestedPolicies.html>`_ used inside hierarchical parallelism.
+``RangePolicy(team, begin, end)`` has the same semantics. See `ThreadHandle <ThreadHandle.html>`_.
 In contrast to global policies, the public interface for nested policies is implemented
 as functions, in order to enable implicit templating on the execution space type via
 the team handle.
