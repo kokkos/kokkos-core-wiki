@@ -53,11 +53,12 @@ Tool help may be requested with:
 When Kokkos passes tool arguments to the tool callback, the application name is
 prepended if the arguments came from ``--kokkos-tools-args``.
 
-Environment and Command-Line Precedence
----------------------------------------
+Selection Mechanisms and Precedence
+-----------------------------------
 
-Tool-related settings also appear in
-:doc:`../initialize_finalize/InitializationSettings`:
+Tool-related settings also appear as members of
+:doc:`../initialize_finalize/InitializationSettings`, which can be passed to
+``Kokkos::initialize(InitializationSettings const&)``:
 
 - ``tools_libs``
 - ``tools_help``
@@ -67,6 +68,12 @@ Applications may choose the struct interface, the command-line interface, or
 environment variables. The command-line options are documented in the
 Programming Guide's initialization chapter, while this page describes the
 profiling-specific behavior.
+
+When using ``Kokkos::initialize(argc, argv)``, the command-line options
+override the corresponding environment variables.
+
+When using ``Kokkos::initialize(InitializationSettings const&)``, the values in
+``InitializationSettings`` override the corresponding environment variables.
 
 Semicolon-Separated Libraries
 -----------------------------
