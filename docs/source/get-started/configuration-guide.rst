@@ -106,8 +106,13 @@ Device backends
 
     * - ``Kokkos_ENABLE_NEXTSILICON``
       - :red:`[Experimental]` To build the NextSilicon backend (since Kokkos 5.3).
-        See :doc:`NextSilicon backend notes <nextsilicon>` for setup details and
-        :doc:`known issues <../known-issues>` for current limitations.
+        Use
+        ``-DCMAKE_TOOLCHAIN_FILE=$NEXT_HOME/share/cmake/Modules/next-toolchain.cmake``
+        to select the NextSilicon toolchain file provided by the NextSilicon
+        installation. If ``NEXT_HOME`` is not set, source
+        ``NEXT_INSTALLATION_DIR/etc/profile.d/nextsilicon.sh`` or provide the
+        path directly. See :doc:`known issues <../known-issues>` for current
+        limitations.
 
 
 .. _keywords_enable_options:
