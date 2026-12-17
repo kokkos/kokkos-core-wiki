@@ -11,7 +11,9 @@ NextSilicon backend enabled and use the NextSilicon CMake toolchain file:
       -DCMAKE_TOOLCHAIN_FILE=$NEXT_HOME/share/cmake/Modules/next-toolchain.cmake
 
 The NextSilicon installation usually sets ``NEXT_HOME`` to the root of your
-NextSilicon installation. If not, set it, or provide the path directly above.
+NextSilicon installation. If not, source
+``NEXT_INSTALLATION_DIR/etc/profile.d/nextsilicon.sh`` or provide the path
+directly above.
 
 See :doc:`Known issues <../known-issues>` for current NextSilicon backend
 limitations.
