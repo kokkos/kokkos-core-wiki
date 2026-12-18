@@ -22,7 +22,16 @@ Usage
     Kokkos::RangePolicy(exec, begin, end)
     Kokkos::RangePolicy(exec, begin, end, chunk_size)
 
+    // Team member: TeamVectorRange semantics (inside a TeamPolicy kernel)
+    Kokkos::RangePolicy(team, begin, end)
+    Kokkos::RangePolicy(team, count)
+
+    // Thread handle: ThreadVectorRange semantics (inside a TeamPolicy kernel)
+    Kokkos::RangePolicy(thread_handle, begin, end)
+    Kokkos::RangePolicy(thread_handle, count)
+
 RangePolicy defines an execution policy for a 1D iteration space starting at ``begin`` and going to ``end`` with an open interval.
+Constructed from an execution space, it is a flat range. Constructed from a team member or from a `thread handle <ThreadHandleConcept.html>`_, it is a nested range inside a `TeamPolicy <TeamPolicy.html>`_ kernel.
 
 Synopsis
 --------
@@ -149,6 +158,28 @@ CTAD Constructors (since 4.3):
    // Deduces to RangePolicy<SomeExecutionSpace>
    RangePolicy rp5(ses, work_begin, work_end);
    RangePolicy rp6(ses, work_begin, work_end, cs);
+
+Constructors from a team member or thread handle
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Inside a kernel launched with `TeamPolicy <TeamPolicy.html>`_, ``RangePolicy`` can be built from the team member or from a `thread handle <ThreadHandleConcept.html>`_. Class template argument deduction yields ``RangePolicy<Handle>``. A team-member policy is valid for ``parallel_for`` and ``parallel_reduce``. A thread-handle policy is valid for ``parallel_for``, ``parallel_reduce``, and ``parallel_scan``.
+
+.. code-block:: cpp
+
+   using team_member_t   = TeamPolicy<>::member_type;
+   using thread_handle_t = team_member_t::thread_handle;
+
+   // TeamVectorRange over [begin, end). Closure takes the index.
+   RangePolicy(team, begin, end);
+   RangePolicy(team, count);  // [0, count)
+
+   // ThreadVectorRange over the calling team thread's vector lanes.
+   RangePolicy(thread_handle_t(team), begin, end);
+   RangePolicy(th, count);  // [0, count)
+
+``chunk_size()`` returns ``1`` for these specializations, and ``set_chunk_size`` has no effect.
+
+``RangePolicy(team, ...)`` runs on the threads of the team and their vector lanes. Its closure takes only the index. To split work across team threads and then use vector lanes inside one thread, use `TeamThreadRange <TeamThreadRange.html>`_ and take a `thread handle <ThreadHandleConcept.html>`_ as the first closure argument. ``RangePolicy(thread_handle, ...)`` is a vector-level loop: invoke it from a single team thread, and do not nest another vector-level loop inside it.
 
 Examples
 --------
