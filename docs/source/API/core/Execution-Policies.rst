@@ -31,7 +31,7 @@ Nested Execution Policies
 
 Nested Execution Policies are used to dispatch parallel work inside of an already executing parallel region either dispatched with a `TeamPolicy <policies/TeamPolicy.html>`__ or a task policy. `NestedPolicies <policies/NestedPolicies.html>`__ summary.
 
-A `RangePolicy <policies/RangePolicy.html>`__ constructed from a team member or a `ThreadHandle <policies/ThreadHandle.html>`__ names the same nested ranges. ``RangePolicy(team, begin, end)`` uses `TeamVectorRange <policies/TeamVectorRange.html>`__ semantics. ``RangePolicy(thread_handle, begin, end)`` uses `ThreadVectorRange <policies/ThreadVectorRange.html>`__ semantics. ``TeamThreadRange`` closures may take a ``ThreadHandle`` as the first argument in order to launch that vector-level range. See `ThreadHandle <policies/ThreadHandle.html>`__.
+A `RangePolicy <policies/RangePolicy.html>`__ constructed from a team member or from a `thread handle <policies/ThreadHandleConcept.html>`__ names the same nested ranges. ``RangePolicy(team, begin, end)`` uses `TeamVectorRange <policies/TeamVectorRange.html>`__ semantics. ``RangePolicy(thread_handle, begin, end)`` uses `ThreadVectorRange <policies/ThreadVectorRange.html>`__ semantics. ``TeamThreadRange`` closures may take a thread handle as the first argument in order to launch that vector-level range.
 
 .. list-table::
     :widths: 25 75
@@ -108,12 +108,12 @@ Execution Policies generally accept compile time arguments via template paramete
    ./policies/RangePolicy
    ./policies/SinglePolicy
    ./policies/TeamHandleConcept
+   ./policies/ThreadHandleConcept
    ./policies/TeamPolicy
    ./policies/TeamThreadMDRange
    ./policies/TeamThreadRange
    ./policies/TeamVectorMDRange
    ./policies/TeamVectorRange
-   ./policies/ThreadHandle
    ./policies/ThreadVectorMDRange
    ./policies/ThreadVectorRange
    ./policies/AUTO

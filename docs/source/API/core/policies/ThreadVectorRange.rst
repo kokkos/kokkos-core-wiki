@@ -14,7 +14,7 @@ Usage:
      [=] (int i, double& lsum, bool final) {...});
 
 ThreadVectorRange is a `nested execution policy <NestedPolicies.html>`__ used inside hierarchical parallelism.
-``RangePolicy(thread_handle, begin, end)`` has the same semantics. See `ThreadHandle <ThreadHandle.html>`_. 
+``RangePolicy(thread_handle, begin, end)`` has the same semantics. See `RangePolicy <RangePolicy.html>`_. 
 In contrast to global policies, the public interface for nested policies is implemented 
 as functions, in order to enable implicit templating on the execution space type via 
 the team handle.

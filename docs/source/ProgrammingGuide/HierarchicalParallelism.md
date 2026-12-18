@@ -320,7 +320,7 @@ A [`RangePolicy`](../API/core/policies/RangePolicy) constructed from a handle se
 | --- | --- | --- |
 | Execution space | Flat `RangePolicy` | `parallel_for`, `parallel_reduce`, `parallel_scan` |
 | Team member | `TeamVectorRange` | `parallel_for`, `parallel_reduce` |
-| [`ThreadHandle`](../API/core/policies/ThreadHandle) | `ThreadVectorRange` | `parallel_for`, `parallel_reduce`, `parallel_scan` |
+| [`thread_handle`](../API/core/policies/ThreadHandleConcept) | `ThreadVectorRange` | `parallel_for`, `parallel_reduce`, `parallel_scan` |
 
 `RangePolicy(team, ...)` uses every thread and vector lane in the team, and its closure takes only the index. For a vector loop on each team thread, split the work with [`TeamThreadRange`](../API/core/policies/TeamThreadRange) and take `member_type::thread_handle` as the first closure argument. A team-level scan uses `TeamThreadRange`. `parallel_scan` with a thread handle is unavailable on OpenACC and deadlocks for SYCL on NVIDIA GPUs.
 

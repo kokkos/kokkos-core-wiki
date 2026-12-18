@@ -86,7 +86,7 @@ Description
 Thread handle closures
 ----------------------
 
-The closure may take a `ThreadHandle <ThreadHandle.html>`_ before the index. Kokkos then passes a handle for the calling team thread. Use that handle to build a ``RangePolicy`` with `ThreadVectorRange <ThreadVectorRange.html>`_ semantics.
+The closure may take a `thread handle <ThreadHandleConcept.html>`_ before the index. Kokkos then passes a handle for the calling team thread. Use that handle to build a ``RangePolicy`` with `ThreadVectorRange <ThreadVectorRange.html>`_ semantics.
 
 .. list-table::
    :widths: 28 72

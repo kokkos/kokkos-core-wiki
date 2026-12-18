@@ -38,7 +38,7 @@ Parameters:
   - ``IntegerType``: defines a 1D iteration range, starting from 0 and going to a count.
   - `RangePolicy <../policies/RangePolicy.html>`_: defines a 1D iteration range.
   - `TeamVectorRange <../policies/TeamVectorRange.html>`_: defines a 1D iteration range to be executed by a thread-team. Only valid inside a parallel region executed through a ``TeamPolicy``.
-  - `TeamThreadRange <../policies/TeamThreadRange.html>`_: defined a 1D iteration range to be executed through thread parallelization dividing the range over the threads of the team. Only valid inside a parallel region executed through a ``TeamPolicy``. The closure may be ``(i, value, final)`` or ``(const thread_handle&, i, value, final)``. See `ThreadHandle <../policies/ThreadHandle.html>`_.
+  - `TeamThreadRange <../policies/TeamThreadRange.html>`_: defined a 1D iteration range to be executed through thread parallelization dividing the range over the threads of the team. Only valid inside a parallel region executed through a ``TeamPolicy``. The closure may be ``(i, value, final)`` or ``(const thread_handle&, i, value, final)``.
   - `ThreadVectorRange <../policies/ThreadVectorRange.html>`_: defines a 1D iteration range to be executed through vector parallelization dividing the threads within a team.  Only valid inside a parallel region executed through a ``TeamPolicy``.
 * FunctorType: A valid functor with (at minimum) an ``operator()`` with a signature compatible with the ``ExecPolicy`` and the ``ReturnType``.
 * ReturnType: a POD type with ``operator +=`` and ``operator =``, or a ``Kokkos::View``.
