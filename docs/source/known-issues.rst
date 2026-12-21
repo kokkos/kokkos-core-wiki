@@ -64,6 +64,28 @@ HIP
 - When compiling for architectures gfx10+ or gfx11+, the amd compiler can generate illegal instructions (https://github.com/ROCm/ROCm/issues/5826).
   A possible work around is to replace the ``-O0`` optimization flag with ``-Og``. This can be set via ``DCMAKE_CXX_FLAGS_DEBUG="-Og -g"`` (https://rocm.docs.amd.com/en/7.11.0-preview/about/release-notes.html#clang-illegal-instruction-error-on-radeon-gpus).
 
+NextSilicon
+===========
+
+- The NextSilicon backend currently requires ``CMAKE_BUILD_TYPE=RelWithDebInfo``.
+  Kokkos and all translation units that contain code to be offloaded to the
+  accelerator should be compiled with this build type. Usually, this includes
+  your Kokkos install and all of your application objects.
+
+- The NextSilicon backend does not support ``long double`` in device code.
+  ``long double`` remains supported in host code, but applications that use it
+  in code compiled for offload may fail to compile or run correctly.
+
+  If you see warnings related to ``long double`` and you are not actually using
+  ``long double`` in device code, you can additionally supply:
+
+  .. code-block:: sh
+
+     -DCMAKE_CXX_FLAGS="-Wno-ns-unsupported-type"
+
+  This option suppresses those warnings, but if your application uses
+  ``long double`` in device code, you may still run into errors.
+
 SYCL
 ====
 
