@@ -30,6 +30,10 @@ Description
 
       The scratch memory space associated to this team's execution space
 
+   .. cpp:type:: thread_handle
+
+      Handle for the calling team thread. See `ThreadHandleConcept <ThreadHandleConcept.html>`_.
+
    .. rubric:: Constructors
 
    .. cpp:function:: TeamHandleConcept() = default

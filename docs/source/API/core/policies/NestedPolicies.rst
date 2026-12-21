@@ -52,6 +52,8 @@ Usage
 
 Nested policies can be used for nested parallel patterns. In contrast to global policies, the public interface for nested policies is implemented as functions, in order to enable implicit templating on the execution space type via the team handle.
 
+``TeamThreadRange`` closures may take a `thread handle <ThreadHandleConcept.html>`_ as the first argument. ``RangePolicy(team, begin, end)`` has TeamVectorRange semantics, and ``RangePolicy(thread_handle, begin, end)`` has ThreadVectorRange semantics.
+
 Synopsis
 ~~~~~~~~
 
