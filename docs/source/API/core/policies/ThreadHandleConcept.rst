@@ -83,7 +83,7 @@ Examples
           // Or receive the handle for the calling team thread.
           Kokkos::parallel_for(Kokkos::TeamThreadRange(team, M),
               [&](const thread_handle_t& handle, int i) {
-                Kokkos::parallel_for(Kokkos::RangePolicy(handle, K),
+                Kokkos::parallel_for(Kokkos::RangePolicy(handle, 0, K),
                     [=](int j) { /* vector lanes of this team thread */ });
               });
         });

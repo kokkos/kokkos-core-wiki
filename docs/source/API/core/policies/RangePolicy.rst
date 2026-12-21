@@ -24,11 +24,9 @@ Usage
 
     // Team member: TeamVectorRange semantics (inside a TeamPolicy kernel)
     Kokkos::RangePolicy(team, begin, end)
-    Kokkos::RangePolicy(team, count)
 
     // Thread handle: ThreadVectorRange semantics (inside a TeamPolicy kernel)
     Kokkos::RangePolicy(thread_handle, begin, end)
-    Kokkos::RangePolicy(thread_handle, count)
 
 RangePolicy defines an execution policy for a 1D iteration space starting at ``begin`` and going to ``end`` with an open interval.
 Constructed from an execution space, it is a flat range. Constructed from a team member or from a `thread handle <ThreadHandleConcept.html>`_, it is a nested range inside a `TeamPolicy <TeamPolicy.html>`_ kernel.
@@ -171,11 +169,9 @@ Inside a kernel launched with `TeamPolicy <TeamPolicy.html>`_, ``RangePolicy`` c
 
    // TeamVectorRange over [begin, end). Closure takes the index.
    RangePolicy(team, begin, end);
-   RangePolicy(team, count);  // [0, count)
 
    // ThreadVectorRange over the calling team thread's vector lanes.
    RangePolicy(thread_handle_t(team), begin, end);
-   RangePolicy(th, count);  // [0, count)
 
 ``chunk_size()`` returns ``1`` for these specializations, and ``set_chunk_size`` has no effect.
 
