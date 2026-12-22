@@ -43,9 +43,9 @@ CUDA
 
 - Using `clang` version 17 and 18 with the `Cuda` backend enabled result in compile errors related to `__float128`. This originates from the definition in `<limits>` in libstdc++. For more details see `llvm/llvm-project#83918 <https://github.com/llvm/llvm-project/pull/83918>`_ and the linked issues.
 
-- When using :doc:`multiple GPUs from a single process <API/core/MultiGPUSupport>`, dispatching a kernel
-  on a device other than the one Kokkos was initialized on fails if the kernel calls an atomic operation
-  that is not lock-free, e.g., an atomic operation on a ``Kokkos::complex<double>``.
+- When using :doc:`multiple GPUs from a single process <API/core/MultiGPUSupport>`, dispatching a kernel on a 
+  device other than the device assigned to Kokkos' runtime at the time ``Kokkos::initialize()`` is called will
+  fail if the kernel contains a call to an atomic operation that is not lock-free.
 
 HIP
 ===
@@ -68,9 +68,9 @@ HIP
 - When compiling for architectures gfx10+ or gfx11+, the amd compiler can generate illegal instructions (https://github.com/ROCm/ROCm/issues/5826).
   A possible work around is to replace the ``-O0`` optimization flag with ``-Og``. This can be set via ``DCMAKE_CXX_FLAGS_DEBUG="-Og -g"`` (https://rocm.docs.amd.com/en/7.11.0-preview/about/release-notes.html#clang-illegal-instruction-error-on-radeon-gpus).
 
-- When using :doc:`multiple GPUs from a single process <API/core/MultiGPUSupport>`, dispatching a kernel
-  on a device other than the one Kokkos was initialized on fails if the kernel calls an atomic operation
-  that is not lock-free, e.g., an atomic operation on a ``Kokkos::complex<double>``.
+- When using :doc:`multiple GPUs from a single process <API/core/MultiGPUSupport>`, dispatching a kernel on a 
+  device other than the device assigned to Kokkos' runtime at the time ``Kokkos::initialize()`` is called will
+  fail if the kernel contains a call to an atomic operation that is not lock-free.
 
 SYCL
 ====
