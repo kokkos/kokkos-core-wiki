@@ -93,7 +93,31 @@ html_theme_options = {
 # so a file named "default.css" will overwrite the builtin "default.css".
 html_static_path = ['.']
 
-html_css_files = ['hacks.css']
+html_css_files = ['hacks.css', 'language-switcher.css']
+
+# Language switcher in the sidebar (see _templates/sidebar/language-switcher.html).
+# Each translation is built from its own branch and hosted at its own URL; the
+# switcher keeps the current page when moving between them. The entry whose
+# code matches Sphinx's `language` setting (default "en") is shown as selected.
+html_context = {
+    "languages": [
+        {"code": "en", "name": "English", "url": "https://kokkos.org/kokkos-core-wiki/"},
+        {"code": "ja", "name": "Japanese", "url": "https://riken-rccs.github.io/kokkos-core-wiki/"},
+    ],
+}
+
+html_sidebars = {
+    "**": [
+        "sidebar/brand.html",
+        "sidebar/search.html",
+        "sidebar/language-switcher.html",
+        "sidebar/scroll-start.html",
+        "sidebar/navigation.html",
+        "sidebar/ethical-ads.html",
+        "sidebar/scroll-end.html",
+        "sidebar/variant-selector.html",
+    ]
+}
 
 source_suffix = {
     '.rst': 'restructuredtext',
