@@ -36,6 +36,9 @@ Description
      .. versionchanged:: 4.7
            :cpp:any:`Value` can now be :cpp:class:`View`
 
+     .. versionchanged:: 5.4
+          :cpp:any:`Value` must not be aligned to its size.
+
    :tparam Device: Device is any class or struct with the following public typedefs or type aliases: `execution_space`, `memory_space`, and `device_type`
 
    .. rubric:: Constructor
