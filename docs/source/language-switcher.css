@@ -1,0 +1,26 @@
+/* Language switcher shown in the furo sidebar, below the search box. */
+.sidebar-language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem var(--sidebar-item-spacing-horizontal);
+  border-bottom: 1px solid var(--color-sidebar-search-border);
+  font-size: var(--sidebar-item-font-size);
+}
+
+.sidebar-language-switcher-label {
+  color: var(--color-sidebar-caption-text);
+  white-space: nowrap;
+}
+
+.sidebar-language-switcher-select {
+  flex: 1;
+  min-width: 0;
+  padding: 0.2rem 0.4rem;
+  color: var(--color-sidebar-link-text);
+  background: var(--color-sidebar-background);
+  border: 1px solid var(--color-sidebar-search-border);
+  border-radius: 0.2rem;
+  font: inherit;
+  cursor: pointer;
+}

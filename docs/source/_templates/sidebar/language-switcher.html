@@ -1,0 +1,21 @@
+{#- Language switcher for the furo sidebar.
+    Languages are configured through html_context["languages"] in conf.py.
+    The current language is taken from Sphinx's `language` setting. -#}
+{%- set _current = language or "en" %}
+{%- if languages and languages|length > 1 %}
+<div class="sidebar-language-switcher">
+  <label class="sidebar-language-switcher-label" for="language-switcher">{{ _("Language") }}</label>
+  <select id="language-switcher" class="sidebar-language-switcher-select"
+          data-pagename="{{ pagename }}{{ file_suffix }}">
+    {%- for lang in languages %}
+    <option value="{{ lang.url }}"{% if lang.code == _current %} selected{% endif %}>{{ lang.name }}</option>
+    {%- endfor %}
+  </select>
+</div>
+<script>
+  document.getElementById("language-switcher").addEventListener("change", function () {
+    var base = this.value.replace(/\/?$/, "/");
+    window.location.href = base + this.dataset.pagename + window.location.hash;
+  });
+</script>
+{%- endif %}
