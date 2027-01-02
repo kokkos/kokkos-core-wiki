@@ -312,6 +312,55 @@ parallel_for (TeamPolicy<> (league_size, team_size),
 
 As the name indicates the vector-level must be vectorizable. The parallel patterns will exploit available mechanisms to encourage vectorization by the compiler. When using the Intel compiler for example, the vector level loop will be internally decorated with `#pragma ivdep`, telling the compiler to ignore assumed vector dependencies.
 
+### Self-similar `RangePolicy`
+
+A [`RangePolicy`](../API/core/policies/RangePolicy) constructed from a handle selects the same nested level as [`TeamVectorRange`](../API/core/policies/TeamVectorRange) or [`ThreadVectorRange`](../API/core/policies/ThreadVectorRange). The same function template may therefore be invoked as a flat range, a team-vector range, or a vector range.
+
+| Handle passed to `RangePolicy(handle, begin, end)` | Equivalent policy | Patterns |
+| --- | --- | --- |
+| Execution space | Flat `RangePolicy` | `parallel_for`, `parallel_reduce`, `parallel_scan` |
+| Team member | `TeamVectorRange` | `parallel_for`, `parallel_reduce` |
+| [`thread_handle`](../API/core/policies/ThreadHandleConcept) | `ThreadVectorRange` | `parallel_for`, `parallel_reduce`, `parallel_scan` |
+
+`RangePolicy(team, ...)` uses every thread and vector lane in the team, and its closure takes only the index. For a vector loop on each team thread, split the work with [`TeamThreadRange`](../API/core/policies/TeamThreadRange) and take `member_type::thread_handle` as the first closure argument. A team-level scan uses `TeamThreadRange`. `parallel_scan` with a thread handle is unavailable on OpenACC and deadlocks for SYCL on NVIDIA GPUs.
+
+```c++
+using ExecSpace       = Kokkos::DefaultExecutionSpace;
+using team_policy_t   = Kokkos::TeamPolicy<ExecSpace>;
+using team_member_t   = team_policy_t::member_type;
+using thread_handle_t = team_member_t::thread_handle;
+
+template <class Handle, class ViewType>
+KOKKOS_INLINE_FUNCTION void add_constant(const Handle& handle,
+                                         const ViewType& x, float c) {
+  Kokkos::parallel_for(Kokkos::RangePolicy(handle, 0, x.extent_int(0)),
+                       KOKKOS_LAMBDA(int i) { x(i) += c; });
+}
+
+Kokkos::View<float**, ExecSpace> A("A", N, M);
+add_constant(ExecSpace{}, A, 1.f);
+
+Kokkos::parallel_for(
+    team_policy_t(N, Kokkos::AUTO()),
+    KOKKOS_LAMBDA(const team_member_t& team) {
+      add_constant(team,
+                   Kokkos::subview(A, team.league_rank(), Kokkos::ALL()), 1.f);
+    });
+
+Kokkos::View<float***, ExecSpace> B("B", N, T, M);
+Kokkos::parallel_for(
+    team_policy_t(N, Kokkos::AUTO()),
+    KOKKOS_LAMBDA(const team_member_t& team) {
+      auto league = Kokkos::subview(B, team.league_rank(), Kokkos::ALL(),
+                                    Kokkos::ALL());
+      Kokkos::parallel_for(
+          Kokkos::TeamThreadRange(team, league.extent_int(0)),
+          [&](const thread_handle_t& th, int i) {
+            add_constant(th, Kokkos::subview(league, i, Kokkos::ALL()), 1.f);
+          });
+    });
+```
+
 ### Restricting execution to a single executor
 
 As stated above, a kernel is a parallel region with respect to threads (and vector lanes) within a team. This means that global memory accesses outside of the respective nested levels potentially have to be protected against repetitive execution. A common example is the case where a team performs some calculation but only one result per team has to be written back to global memory.
