@@ -123,6 +123,11 @@ Non-Member Functions
 
   :return: :cpp:expr:`!(lhs == rhs)`
 
+.. cpp:function:: template <class LT, class... LP, class RT, class... RP> bool operator==(const View<LT, LP...>& lhs, const OffsetView<RT, RP...>& rhs)
+                  template <class LT, class... LP, class RT, class... RP> bool operator==(const OffsetView<LT, LP...>& lhs, const View<RT, RP...>& rhs)
+
+  :return: :cpp:`true` if the :cpp:class:`View` is equal to :cpp:class:`OffsetView`'s :cpp:func:`view()` and :cpp:`begin(r) == 0` for :cpp:`0 <= r < rank()` of the :cpp:class:`OffsetView`.
+
 .. cpp:function:: template <class D, class... P, class... Args> auto subview(const OffsetView<D, P...>& src, Args... args)
 
   Creates an :cpp:class:`OffsetView` referencing a subset of the data of :cpp:any:`src`.
